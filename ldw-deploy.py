@@ -35,13 +35,6 @@ print("The modified files are: " , list_files)
 if ".Report" not in list_files and ".SemanticModel" not in list_files and ".Dataset" not in list_files:
     sys.exit()
 
-
-try:
-    Workspace_Name = list_files.split(",")[0].split("/")[:-1][1]
-except IndexError as e:
-    print("Caught IndexError list out of index, proceding alternative method.")
-    Workspace_Name = list_files.split(",")[0].split("/")[1]
-
 # Log into Power BI
 TENANT_ID = sys.argv[2]
 power_bi_client_id = sys.argv[3]

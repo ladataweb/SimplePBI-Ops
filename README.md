@@ -18,7 +18,7 @@ It detects changes in your workspaces, handles dependencies, and runs your deplo
 Create a workflow in your repository (e.g., `.github/workflows/deploy.yml`):
 
 ```yaml
-name: Deploy PowerBI
+name: SimplePBI-Ops-Deploy-PowerBI
 
 on:
   push:
@@ -28,11 +28,11 @@ on:
       - 'Workspaces/**'   # Trigger only when files in Workspaces/ change
 
 jobs:
-  deploy:
+  SimplePBI-Ops-Deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Run SimplePBI Ops
-        uses: ladataweb/SimplePBI-Ops@v0.0.6
+        uses: ladataweb/SimplePBI-Ops@v0.0.8
         with:
           tenant_id: ${{ secrets.TENANT_ID }}
           app_id: ${{ secrets.APP_ID }}
