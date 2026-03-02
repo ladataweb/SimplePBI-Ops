@@ -3,6 +3,10 @@ description: "GitHub Action to handle Power BI Projects CICD using SimplePBI Pyt
 author: "Ignacio Barrau"
 
 inputs:
+  DEPLOY_ENV:
+    description: "Environment Suffix String (dev, test, prod) if your environments in workspaces are by name like [WorkspaceName_Dev], then add _Dev for the param"
+    required: false
+    default: ""
   tenant_id:
     description: "Azure Tenant ID"
     required: true
@@ -60,5 +64,5 @@ runs:
 
     - name: Run Python script
       run: |
-        python "${{ github.action_path }}/ldw-deploy.py" "ldw-key" "${{ inputs.tenant_id }}" "${{ inputs.app_id }}" "${{ inputs.secret_key }}" "$changed_folders"
+        python "${{ github.action_path }}/ldw-deploy.py" "ldw-key" "${{inputs.DEPLOY_ENV}}" "${{ inputs.tenant_id }}" "${{ inputs.app_id }}" "${{ inputs.secret_key }}" "$changed_folders"
       shell: bash
