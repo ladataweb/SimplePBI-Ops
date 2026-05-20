@@ -21,12 +21,12 @@ runs:
   using: "composite"
   steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
       with:
         fetch-depth: 3
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
         python-version: '3.x'
 
@@ -39,25 +39,22 @@ runs:
     - name: Detect changed folders
       id: detect_changes
       run: |
-        # Define the folder to check for changes
         target_folder="Workspaces/"
-      
-        # Get changed folders
-        changed_folders=$(git diff --name-only HEAD^..HEAD -- "$target_folder" | \
+
+        changed_folders=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- "$target_folder" | \
           grep -vE '\.pbip$' | \
-          sed 's|/[^/]*$||' | sort | uniq)
-      
-        # Filter only existing folders
+          grep -oE '^.*\.(SemanticModel|Report|Dataset)' | \
+          sort -u)
+
         existing_folders=""
         while IFS= read -r folder; do
           if [ -d "$folder" ]; then
             existing_folders+="$folder"$'\n'
           fi
         done <<< "$changed_folders"
-      
-        # Remove trailing newline and convert to comma-separated list
+
         existing_folders=$(echo "$existing_folders" | sed '/^\s*$/d' | paste -sd "," -)
-      
+
         echo "changed_folders=$existing_folders" >> $GITHUB_ENV
         echo "Changed folders: $existing_folders"
       shell: bash

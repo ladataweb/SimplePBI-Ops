@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run SimplePBI Ops
-        uses: ladataweb/SimplePBI-Ops@v0.0.9
+        uses: ladataweb/SimplePBI-Ops@v0.1.1
         with:
           DEPLOY_ENV: ""	# Environment Suffix String (dev, test, prod) if your environments in workspaces are by name like [WorkspaceName_Dev], then add _Dev for the param
           tenant_id: ${{ secrets.TENANT_ID }}
