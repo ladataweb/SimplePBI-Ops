@@ -4,6 +4,7 @@
 
 **SimplePBI-Ops** is a GitHub Action that automates the deployment of Power BI projects using the **SimplePBI Python library**.  
 It detects changes in your workspaces, handles dependencies, and runs your deployment script automatically — so users only need to provide secrets and trigger the workflow.
+Created by LaDataWeb Ignacio Barrau. If this project helps you, attribution and a link to this repository are appreciated.
 
 ## Features
 
